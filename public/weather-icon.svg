@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700"/>
+      <stop offset="100%" style="stop-color:#FFA500"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#e0e0e0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="12" fill="url(#sunGrad)"/>
+  <path d="M35 32c-2-4-6-7-11-7-7 0-13 6-13 13s6 13 13 13h24c6 0 10-4 10-10s-4-10-10-10c-1 0-2 0-3 0.5-2-5-7-9.5-13-9.5" fill="url(#cloudGrad)"/>
+</svg>
+

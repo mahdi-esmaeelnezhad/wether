@@ -1,0 +1,209 @@
+.hourly-forecast {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 24px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: fadeInUp 0.6s ease-out;
+  animation-delay: 0.1s;
+  animation-fill-mode: both;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.04),
+    0 8px 40px rgba(59, 130, 246, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 1.25rem 0;
+}
+
+.section-title svg {
+  width: 22px;
+  height: 22px;
+  color: #3b82f6;
+}
+
+.hourly-scroll {
+  overflow-x: auto;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.3) transparent;
+}
+
+.hourly-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hourly-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 3px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+.hourly-items {
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.hourly-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+  min-width: 80px;
+  animation: fadeInScale 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hourly-item:first-child {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border-color: rgba(139, 92, 246, 0.2);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);
+}
+
+.hourly-item:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.hourly-time {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.hourly-item:first-child .hourly-time {
+  color: #8b5cf6;
+  font-weight: 600;
+}
+
+.hourly-temp {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.hourly-rain {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #3b82f6;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.hourly-rain svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 480px) {
+  .hourly-forecast {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .hourly-item {
+    padding: 0.75rem 1rem;
+    min-width: 70px;
+  }
+}
+
+/* ============================================
+   Dark Mode - Hourly Forecast
+   ============================================ */
+body.dark-mode .hourly-forecast {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.2),
+    0 8px 40px rgba(59, 130, 246, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .section-title {
+  color: #f1f5f9;
+}
+
+body.dark-mode .section-title svg {
+  color: #60a5fa;
+}
+
+body.dark-mode .hourly-scroll {
+  scrollbar-color: rgba(139, 92, 246, 0.4) transparent;
+}
+
+body.dark-mode .hourly-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+}
+
+body.dark-mode .hourly-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+body.dark-mode .hourly-item {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+body.dark-mode .hourly-item:first-child {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(139, 92, 246, 0.25) 100%);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.15);
+}
+
+body.dark-mode .hourly-item:hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(139, 92, 246, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .hourly-time {
+  color: #94a3b8;
+}
+
+body.dark-mode .hourly-item:first-child .hourly-time {
+  color: #a78bfa;
+}
+
+body.dark-mode .hourly-temp {
+  color: #f1f5f9;
+}
+
+body.dark-mode .hourly-rain {
+  color: #60a5fa;
+}
